@@ -1,0 +1,254 @@
+/* ==========================================
+   全般的なリセットと共通設定
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Georgia", "Times New Roman", "YuMincho", "Hiragino Mincho ProN", "MS PMincho", serif; /* 京都の雰囲気に合わせ、上品な明朝体ベースに */
+    background-color: #faf8f5; /* 非常に淡い生成り（絹のような白） */
+    color: #333333; /* 墨色 */
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+   ヘッダー
+   ========================================== */
+header {
+    background-color: #4a2336; /* 深みのある古代紫（伝統と格式のイメージ） */
+    color: #ffffff;
+    padding: 90px 20px;
+    text-align: center;
+    border-bottom: 4px solid #c4a05d; /* 上品な金砂子（きんすなご）色 */
+}
+
+header h1 {
+    font-size: 2.6rem;
+    font-weight: bold;
+    letter-spacing: 0.25em;
+    margin-bottom: 15px;
+}
+
+header .subtitle {
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    opacity: 0.85;
+}
+
+/* ==========================================
+   ナビゲーション
+   ========================================== */
+nav {
+    background-color: #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+nav ul li a {
+    display: block;
+    color: #ffffff;
+    padding: 15px 35px;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    font-family: sans-serif; /* ナビは読みやすさ重視でゴシック系に */
+    transition: all 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #4a2336;
+    color: #c4a05d;
+}
+
+/* ==========================================
+   メインコンテンツ
+   ========================================== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+section {
+    margin-bottom: 70px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+    position: relative;
+    padding-bottom: 12px;
+    letter-spacing: 0.15em;
+    color: #4a2336;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 2px;
+    background-color: #c4a05d;
+}
+
+.intro-section p {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.15rem;
+}
+
+/* ==========================================
+   料理カード型のグリッドレイアウト
+   ========================================== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(74,35,54,0.04); /* 紫をわずかに含んだ柔らかい影 */
+    border: 1px solid #eae6df;
+    position: relative;
+}
+
+/* 左上の和風タグ */
+.card-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: rgba(74, 35, 54, 0.9); /* 古代紫の半透明 */
+    color: #ffffff;
+    padding: 3px 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-radius: 1px;
+    font-family: sans-serif;
+    z-index: 1;
+}
+
+/* 画像代わりの京カラープレースホルダー */
+.card-image {
+    height: 190px;
+}
+.bg-kaiseki { background-color: #705335; }    /* 漆器の渋い木や漆の色 */
+.bg-shojin { background-color: #5c6344; }     /* 利休葱のような深い抹茶色 */
+.bg-obanzai { background-color: #a67b5b; }    /* お揚げや煮物の出汁の色 */
+.bg-kawayuka { background-color: #466573; }   /* 鴨川の清流を思わせる納戸色 */
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: #4a2336;
+    border-left: 3px solid #c4a05d;
+    padding-left: 10px;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: #555555;
+    text-align: justify;
+}
+
+/* ==========================================
+   案内フォーム・フッター
+   ========================================== */
+.contact-section {
+    background-color: #f2ede4;
+    padding: 45px;
+    text-align: center;
+    border-radius: 2px;
+}
+
+.contact-section p {
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+.simple-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.simple-form input[type="email"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    font-size: 0.95rem;
+    font-family: sans-serif;
+}
+
+.simple-form button {
+    background-color: #4a2336;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: sans-serif;
+    transition: background-color 0.3s;
+}
+
+.simple-form button:hover {
+    background-color: #1a1a1a;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-family: sans-serif;
+}
+
+/* モバイル向けレスポンシブ */
+@media (max-width: 600px) {
+    header {
+        padding: 60px 20px;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    .simple-form {
+        flex-direction: column;
+    }
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav ul li a {
+        padding: 12px;
+    }
+}
